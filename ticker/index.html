@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=240, initial-scale=1.0, user-scalable=no">
+<title>R1 Ticker</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width: 240px;
+    height: 282px;
+    overflow: hidden;
+    background: #131722;
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 240px;
+    height: 282px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* TradingView widget fills its container */
+  .tradingview-widget-container {
+    width: 240px;
+    height: 282px;
+  }
+  .tradingview-widget-container__widget {
+    width: 240px;
+    height: 282px;
+  }
+
+  /* Page indicator — small pill at bottom center */
+  #indicator {
+    position: fixed;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.65);
+    color: #787b86;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    z-index: 999;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  /* Flash feedback on scroll */
+  #flash {
+    position: fixed;
+    top: 0; left: 0;
+    width: 240px;
+    height: 282px;
+    background: rgba(255,255,255,0.04);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 998;
+    transition: opacity 0.08s ease;
+  }
+  #flash.on { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- Ticker slides — one TradingView widget each -->
+<div class="slide active" id="s0">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"NASDAQ:NVDA","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s1">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"AMEX:SPY","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s2">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"NASDAQ:QQQ","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s3">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"AMEX:EEM","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s4">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"BINANCE:BTCUSDT","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s5">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"NYSE:XXI","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s6">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"NASDAQ:AMZN","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s7">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"NASDAQ:GOOGL","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s8">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"EPA:ACA","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<div class="slide" id="s9">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+  {"symbol":"AMEX:GLD","width":240,"height":282,"locale":"fr","dateRange":"1M","colorTheme":"dark","isTransparent":false,"autosize":false,"largeChartUrl":"","chartOnly":false,"noTimeScale":true}</script></div>
+</div>
+
+<!-- Page indicator -->
+<div id="indicator">1 / 10</div>
+<div id="flash"></div>
+
+<script>
+const symbols = ["NVDA","SPY","QQQ","EEM","BTC","XXI","AMZN","GOOGL","ACA","GLD"];
+const total = symbols.length;
+let current = 0;
+
+const slides = document.querySelectorAll('.slide');
+const indicator = document.getElementById('indicator');
+const flash = document.getElementById('flash');
+
+function show(idx) {
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  indicator.textContent = (idx + 1) + ' / ' + total;
+}
+
+function flashScreen() {
+  flash.classList.add('on');
+  setTimeout(() => flash.classList.remove('on'), 80);
+}
+
+// ── R1 Navball (scroll wheel) ──
+window.addEventListener('scrollDown', () => {
+  current = (current + 1) % total;
+  show(current);
+  flashScreen();
+});
+
+window.addEventListener('scrollUp', () => {
+  current = (current - 1 + total) % total;
+  show(current);
+  flashScreen();
+});
+
+// ── R1 Side button: long press = jump to BTC (index 4) ──
+window.addEventListener('longPressEnd', () => {
+  current = 4; // BTC
+  show(current);
+  flashScreen();
+});
+
+// ── Keyboard fallback (for browser testing) ──
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    current = (current + 1) % total;
+    show(current);
+    flashScreen();
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    current = (current - 1 + total) % total;
+    show(current);
+    flashScreen();
+  } else if (e.key === 'b') {
+    current = 4;
+    show(current);
+    flashScreen();
+  }
+});
+</script>
+</body>
+</html>
