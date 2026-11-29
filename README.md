@@ -18,7 +18,7 @@
 - `stock/index.html` is only the TradingView embed block, not a full document — wrap it in a page or paste it into a creation before use.
 - `heatmap/` is source only: `npm install` and a TypeScript build against the Rabbit SDK are required.
 - `calculator/` is taller than the R1 screen (about 1500 px at 240 px wide), so it scrolls rather than fitting in one view like the ticker.
-- In this copy, `calculator/service-worker.js` precaches `./icon-192.png` and `./icon-512.png`; the original pointed at an `icons/` folder that does not exist, which made the offline install fail. No other code was changed.
+- In this copy, the calculator manifest, its `<link rel="icon">` tags and its service worker pointed at an `icons/` folder that does not exist; they now use `./icon-192.png` and `./icon-512.png` at the widget root, which is where the PNGs are. That missing folder made the offline install fail. No other code was changed.
 
 ## Snapshots
 
